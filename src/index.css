@@ -1,0 +1,136 @@
+/* =============================================
+   Tailwind CSS Directives
+   ============================================= */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   Global Styles — Light Mode Only
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f8f9fb;
+  color: #282c35;
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d2d7e0;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b0b8c7;
+}
+
+/* Smooth page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Input focus styles */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #5a7cf1 !important;
+  box-shadow: 0 0 0 3px rgba(90, 124, 241, 0.12) !important;
+}
+
+/* Badge animations */
+.badge-paid {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  color: #166534;
+}
+.badge-pending {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #92400e;
+}
+
+/* Button hover lift */
+.btn-lift {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-lift:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px 0 rgba(0,0,0,0.1);
+}
+.btn-lift:active {
+  transform: translateY(0);
+}
+
+/* Table row hover */
+.table-row-hover {
+  transition: background-color 0.15s ease;
+}
+.table-row-hover:hover {
+  background-color: #f0f5ff;
+}
+
+/* Sidebar link active indicator */
+.nav-active {
+  background: linear-gradient(135deg, #e0ebff, #f0f5ff);
+  color: #2f45cc;
+  font-weight: 600;
+}
+
+/* Modal backdrop blur */
+.modal-backdrop {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Stat card gradient borders */
+.stat-gradient-blue {
+  border-left: 4px solid #5a7cf1;
+}
+.stat-gradient-green {
+  border-left: 4px solid #22c55e;
+}
+.stat-gradient-amber {
+  border-left: 4px solid #f59e0b;
+}
+.stat-gradient-purple {
+  border-left: 4px solid #8b5cf6;
+}
+
+/* Pulse animation for attendance success */
+@keyframes successPulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+  70% { box-shadow: 0 0 0 16px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+.success-pulse {
+  animation: successPulse 0.6s ease-out;
+}
